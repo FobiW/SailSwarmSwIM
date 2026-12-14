@@ -1,3 +1,6 @@
+NOTE: Setup of the student fork for the agentic coding course can be found in SETUP.md
+
+
 # SwarmSwIM: Sailing Extension
 This plugin adds sailing simulation to SwarmSwIM. 
 
