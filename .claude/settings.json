@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m pytest *)",
+      "Bash(.venv/bin/python --version)",
+      "Bash(.venv/bin/python -m pip list *)",
+      "Bash(.venv/bin/python -m pip show *)",
+      "Bash(.venv/bin/python -m pip freeze *)",
+      "Bash(.venv/bin/python -m pip check *)",
+      "Bash(.venv/bin/pip list *)",
+      "Bash(.venv/bin/pip show *)",
+      "Bash(.venv/bin/pip freeze *)",
+      "Bash(.venv/bin/pip check *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git blame *)",
+      "Bash(git ls-files *)",
+      "Bash(git rev-parse *)",
+      "Bash(git for-each-ref *)",
+      "Bash(git submodule status *)",
+      "Bash(git remote -v)",
+      "Bash(git stash list *)",
+      "Bash(git stash show *)",
+      "Bash(git clean -n *)",
+      "Bash(git clean --dry-run *)",
+      "Edit(/tests/**)"
+    ],
+    "ask": [
+      "Edit(/SwarmSwIM/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/**)",
+      "Edit(/findings/**)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git branch *)",
+      "Bash(git tag *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git restore *)",
+      "Bash(git reset *)",
+      "Bash(git stash)",
+      "Bash(git stash -*)",
+      "Bash(git stash push *)",
+      "Bash(git stash save *)",
+      "Bash(git stash pop *)",
+      "Bash(git stash apply *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Bash(git stash branch *)",
+      "Bash(git stash create *)",
+      "Bash(git stash store *)"
+    ],
+    "deny": [
+      "Read(/SwarmSwIM/simv1/**)",
+      "Edit(/SwarmSwIM/simv1/**)",
+      "Bash(*simv1/*)",
+      "Bash(cd *simv1*)",
+      "Bash(source *simv1*)",
+      "Bash(. *simv1*)",
+      "Bash(rm *simv1*)",
+      "Bash(mv *simv1*)",
+      "Bash(git rm *simv1*)",
+      "Bash(pip* *install*)",
+      "Bash(*/pip* *install*)",
+      "Bash(python* -m pip *install*)",
+      "Bash(*/python* -m pip *install*)",
+      "Bash(python* -m ensurepip*)",
+      "Bash(*/python* -m ensurepip*)",
+      "Bash(uv *)",
+      "Bash(conda *)",
+      "Bash(sudo *)",
+      "Bash(git push *--force*)",
+      "Bash(git push *-f *)",
+      "Bash(git push *-f)",
+      "Bash(git push *+*)",
+      "Bash(git reset *--hard*)",
+      "Bash(git clean *-*f*)",
+      "Edit(/results/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_xfail.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

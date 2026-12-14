@@ -208,3 +208,5 @@ results/misc/*
 # Virtual environment files (machine-specific, not portable)
 pyvenv.cfg
 simv1/
+# Claude Code personal settings ("don't ask again" rules)
+.claude/settings.local.json
