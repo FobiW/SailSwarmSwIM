@@ -9,6 +9,10 @@ The code under test:
 - `SwarmSwIM/sail_extension/sail_agent.py`: `SailAgent`, `TackingNavigation` (tack choice, station keeping)
 - `SwarmSwIM/sail_extension/sailswarm_toy_forces.py` is in scope only as far as `physics.py` calls it
 
+## Explaining to the user
+
+Assume the user may not have deep background knowledge of sailing or its physics. Where a term or physical argument is needed to follow a message, explain it briefly in plain words in the CLI, without being asked (for example "in irons", "luffing", "apparent wind", lift and drag).
+
 ## Environment
 
 - Python 3.11 in `.venv/`. Run everything through `.venv/bin/python`.
@@ -26,6 +30,15 @@ Every property states, in its docstring:
 3. **A source**: a sailing or physics textbook, with chapter or page where you can (for example Marchaj, *Sail Performance*; Larsson & Eliasson, *Principles of Yacht Design*; Fossen, *Handbook of Marine Craft Hydrodynamics*). If you cannot name a real source, say so plainly. Do not make one up.
 
 A property that is missing any of the three is not finished.
+
+## Recheck every test after writing it
+
+Once a test is written and has run, review it critically and report the result in the CLI, before calling it finished or starting the next one:
+
+- **Is it finished?** Check the claim, justification and source again. Does each argument really support the claim under the tested conditions (for example, a boat at rest)? Say which parts are unsourced.
+- **Is it strong enough?** Has it been shown that the test can pass on correct behaviour and fail on wrong behaviour? If not, propose a check with a temporary demo fix, a few seeded bugs and a control mutation. This edits `SwarmSwIM/`, so present the plan and ask first, then revert everything and verify the revert.
+- **What can it not catch?** Name the blind spots, and say whether they are deliberate limits or flaws.
+- **What needs fixing?** List it, or say plainly that nothing does. Ask before changing the test.
 
 ## Where properties come from
 
