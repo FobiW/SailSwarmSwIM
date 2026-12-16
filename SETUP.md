@@ -52,10 +52,18 @@ python --version
 
 ## 3. Install dependencies
 
+**Linux / macOS:**
 ```bash
 pip install -r requirements.txt
 pip install -e . --no-deps
 pip install pytest==9.2.0 hypothesis==6.173.3
+```
+
+**Windows (GitBash):**
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
+python -m pip install pytest==9.2.0 hypothesis==6.173.3
 ```
 
 Check:
