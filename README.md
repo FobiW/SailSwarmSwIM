@@ -1,4 +1,35 @@
-NOTE: Setup of the student fork for the agentic coding course can be found in SETUP.md
+# No Free Upwind (student fork, Team 23)
+
+Property-based tests for the sailing physics of this simulator. See [SPEC.md](SPEC.md) for the goals and [M1.md](M1.md) for the current state. The original README starts [below](#swarmswim-sailing-extension). For this fork, use the steps here instead of its installation section.
+
+## From clean clone to first agent run
+
+You need git, Python 3.11 (not 3.13 or newer) and Claude Code. Tested on Linux. Windows commands, all versions, permissions and known issues are in [SETUP.md](SETUP.md).
+
+```bash
+# 1. Clone our fork
+git clone --recurse-submodules https://github.com/FobiW/SailSwarmSwIM.git
+cd SailSwarmSwIM
+
+# 2. Install into a virtual environment
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e . --no-deps
+pip install pytest==9.2.0 hypothesis==6.173.3
+
+# 3. Run the tests. Expected: "1 failed" (known finding, see SETUP.md section 5)
+.venv/bin/python -m pytest tests/
+
+# 4. Start the agent and trust the folder when asked
+claude
+```
+
+In Claude Code, `/permissions` should list our rules and `/hooks` should show one `PreToolUse` hook. A good first prompt: *"Run the tests and explain the result."*
+
+**Please check out [SETUP.md](SETUP.md) for a more in deapth setup tutorial**
+
+---
 
 
 # SwarmSwIM: Sailing Extension
