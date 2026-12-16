@@ -90,11 +90,9 @@ Run from the repo root, with the `.venv` interpreter (the same command the agent
 .venv/bin/python -m pytest tests/        # Windows: .venv/Scripts/python -m pytest tests/
 ```
 
-**There are no tests yet.** Until the agent writes the first one, `tests/` does not exist and pytest stops with:
-```
-ERROR: file or directory not found: tests/
-```
-(exit code 4). Once `tests/` exists but holds no `test_*.py` files, pytest prints `no tests ran` (exit code 5). Both are expected at this stage. Pass `tests/` explicitly: a bare `pytest` searches the whole repo.
+**Expected result: `1 failed`.** `tests/test_nogo.py` fails on purpose. It shows a problem in the simulator: a boat pointing straight into the wind still moves forward. The test stays red until this is fixed.
+
+Pass `tests/` explicitly: a bare `pytest` searches the whole repo.
 
 ## 6. Agent setup
 
