@@ -19,7 +19,8 @@ pip==24.0
 pydantic==2.12.4
 pydantic_core==2.41.5
 pyparsing==3.2.5
-PyQt5-Qt5==5.15.17
+PyQt5-Qt5==5.15.2; sys_platform == "win32"
+PyQt5-Qt5==5.15.17; sys_platform != "win32"
 PyQt5_sip==12.17.1
 python-dateutil==2.9.0.post0
 pytz==2025.2
